@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفترك | برنامج حسابات على مقاس شركتك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ff;--card:#fff;--ink:#1b1440;--v:#6a3df5;--m:#19d3a2;--c:#ff6b6b;--line:#ded8fa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#120d2b;--card:#1d1642;--ink:#f1eeff;--line:#342a6b;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+section,nav,header{max-width:1050px;margin:auto;padding:40px 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+b.logo{font-size:1.5rem;font-weight:900;color:var(--v)}
+.btn{display:inline-block;background:var(--v);color:#fff;border:0;border-radius:40px;padding:11px 26px;font:700 1rem Cairo,sans-serif;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 24px #6a3df566}
+header,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:center}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.3;font-weight:900;margin-bottom:12px}
+h2{font-size:1.8rem;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;transition:.3s}
+.screen{animation:float 5s ease-in-out infinite;box-shadow:0 24px 50px #6a3df540}
+@keyframes float{50%{transform:translateY(-14px) rotate(-1deg)}}
+.bars{display:flex;gap:10px;height:130px;align-items:flex-end;margin-top:16px}
+.bars i{flex:1;background:var(--v);border-radius:8px 8px 0 0;animation:grow 1.4s ease both}
+.bars i:nth-child(even){background:var(--m);animation-delay:.3s}
+@keyframes grow{from{height:0}}
+.row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;gap:10px}
+.stamp{display:inline-block;margin-top:14px;border:3px solid var(--c);color:var(--c);border-radius:10px;padding:2px 18px;font-weight:900;animation:stamp 3s infinite}
+@keyframes stamp{0%{transform:scale(2.2);opacity:0}15%,100%{transform:rotate(-8deg);opacity:1}}
+.pack{cursor:pointer;text-align:right;font:inherit;color:inherit}
+.pack:hover{transform:translateY(-8px)}
+.pack.on{border-color:var(--v);background:linear-gradient(160deg,#6a3df52b,var(--card))}
+.price{font-size:2rem;font-weight:900;color:var(--v)}
+ul{padding-inline-start:20px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.pay{display:flex;flex-wrap:wrap;gap:8px}
+.pay input{position:absolute;opacity:0;width:1px}
+.pay span{display:block;border:2px solid var(--line);border-radius:30px;padding:6px 16px;cursor:pointer}
+.pay input:checked+span{background:var(--m);border-color:var(--m);color:#10202a;font-weight:700}
+.pay input:focus-visible+span{outline:3px solid var(--v)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{background:#eef1f4;color:#1f2933;border:1px solid #8a99a8;border-radius:6px;overflow:hidden;font:14px/1.6 Tahoma,Arial,sans-serif;box-shadow:0 20px 45px #0005}
+.tb{background:#0f4c5c;color:#fff;padding:8px 12px;display:flex;justify-content:space-between}
+.mn{background:#dde3e9;padding:5px 12px;border-bottom:1px solid #b8c2cc;display:flex;gap:18px;flex-wrap:wrap}
+.wk{display:flex;flex-wrap:wrap}.side{flex:1 1 140px;max-width:100%;background:#16323b;padding:8px;display:flex;flex-direction:column;gap:4px}
+.side button{background:none;border:0;color:#cfe3e8;text-align:right;padding:9px;font:inherit;cursor:pointer;border-radius:3px}
+.side button.on{background:#e8a33d;color:#1f2933;font-weight:700}
+.view{flex:999 1 280px;min-width:0;padding:14px;min-height:390px;overflow-x:auto}
+.app table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px}
+.app th{background:#cfdbe3;text-align:right}.app th,.app td{border:1px solid #b8c2cc;padding:6px 9px;white-space:nowrap}
+.app tr:nth-child(even) td{background:#f5f8fa}
+.kp{display:flex;gap:8px;flex-wrap:wrap}.kp div{flex:1 1 120px;background:#fff;border-top:4px solid #0f4c5c;padding:8px}.kp b{display:block;font-size:19px}
+.ch{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.ch>div{flex:1 1 200px;background:#fff;padding:10px}
+.pie{width:120px;height:120px;border-radius:50%;margin:8px auto;background:conic-gradient(#0f4c5c 0 55%,#e8a33d 0 85%,#b5495b 0)}
+.inv{background:#fff;padding:16px;border-top:8px solid #e8a33d}.inv .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><b class="logo">دفترك</b><a class="btn" href="#order">اطلب برنامجك</a></nav>
+<header>
+<div><h1>برنامج حسابات وفواتير متفصّل على شركتك</h1>
+<p>فواتير بتتصدّر بضغطة، ومخزن وعملاء وتقارير في مكان واحد، بالشكل اللي شغلك محتاجه.</p><br>
+<a class="btn" href="#packs">شوف الباقات</a></div>
+<div class="card screen"><div class="row"><span>مبيعات الشهر</span><b id="num" data-to="248500">0</b></div>
+<div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:95%"></i></div></div>
+</header>
+<section><h2>جرّب شكل البرنامج</h2><p>دوس على أي شاشة من القايمة. البيانات للتوضيح.</p><div class="app" id="app"><div class="tb"><b>نظام الحسابات - شركة المثال</b><span aria-hidden="true">— ▢ ✕</span></div><div class="mn"><span>ملف</span><span>الحسابات</span><span>المبيعات</span><span>المشتريات</span><span>التقارير</span></div><div class="wk"><div class="side"><button type="button" class=on>الإحصائيات</button><button type="button">فاتورة بيع</button><button type="button">العملاء</button><button type="button">الموردين</button><button type="button">المخزن</button></div><div class="view"><div><div class="kp"><div>المبيعات<b>248,500 ج</b></div><div>المشتريات<b>161,200 ج</b></div><div>المصروفات<b>22,300 ج</b></div><div>صافي الربح<b>65,000 ج</b></div></div><div class="ch"><div>المبيعات الأسبوعية<svg viewBox="0 0 200 100" width="100%" role="img" aria-label="رسم خطي للمبيعات"><path d="M5 25H195M5 55H195M5 85H195" stroke="#dde3e9"/><polyline points="5,80 45,62 85,68 125,40 165,48 195,15" fill="none" stroke="#0f4c5c" stroke-width="3"/></svg></div><div>المبيعات حسب القسم<div class="pie"></div>أجهزة 55% ، طابعات 30% ، مستلزمات 15%</div></div></div><div hidden><div class="inv"><div class="h"><div><b>شركة المثال للتجارة</b><br>فاتورة ضريبية</div><div>رقم: 1047<br>التاريخ: 30/12/2026<br>العميل: مكتبة النور</div></div><table><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>القيمة</th></tr><tr><td>1</td><td>لابتوب</td><td>2</td><td>20,000</td><td>40,000</td></tr><tr><td>2</td><td>طابعة</td><td>1</td><td>6,500</td><td>6,500</td></tr><tr><td>3</td><td>ماوس</td><td>5</td><td>200</td><td>1,000</td></tr></table><p style="text-align:left;margin-top:10px">الإجمالي: 47,500<br>ضريبة 14%: 6,650<br><b style="font-size:18px">الصافي: 54,150 ج</b></p><p>توقيع المستلم: ..................</p></div></div><div hidden><b>دليل العملاء</b><table><tr><th>الكود</th><th>العميل</th><th>الموبايل</th><th>الرصيد عليه</th></tr><tr><td>C01</td><td>مكتبة النور</td><td>010xxxxxxxx</td><td>12,400</td></tr><tr><td>C02</td><td>شركة الأمل</td><td>012xxxxxxxx</td><td>0</td></tr><tr><td>C03</td><td>مؤسسة الفتح</td><td>011xxxxxxxx</td><td>8,750</td></tr></table></div><div hidden><b>دليل الموردين</b><table><tr><th>الكود</th><th>المورد</th><th>آخر توريد</th><th>الرصيد له</th></tr><tr><td>S01</td><td>الدلتا للأجهزة</td><td>22/12</td><td>30,000</td></tr><tr><td>S02</td><td>مصنع الورق</td><td>18/12</td><td>4,200</td></tr><tr><td>S03</td><td>تك سبلاي</td><td>05/12</td><td>0</td></tr></table></div><div hidden><b>أرصدة الأصناف</b><table><tr><th>الصنف</th><th>الرصيد</th><th>حد الطلب</th><th>الحالة</th></tr><tr><td>ورق A4</td><td>120</td><td>30</td><td>متوفر</td></tr><tr><td>حبر طابعة</td><td>3</td><td>10</td><td><b style="color:#b5495b">اطلب دلوقتي</b></td></tr><tr><td>شاشة</td><td>18</td><td>5</td><td>متوفر</td></tr></table></div></div></div></div></section>
+<section id="packs"><h2>اختار الباقة</h2>
+<div class="grid">
+<button type="button" class="card pack" data-p="البداية"><h3>البداية</h3><div class="price">3,500 ج</div><ul><li>فواتير وتصدير PDF</li><li>سجل العملاء</li><li>مستخدم واحد</li></ul></button>
+<button type="button" class="card pack on" data-p="البيزنس"><h3>البيزنس (الأنسب)</h3><div class="price">8,000 ج</div><ul><li>كل مميزات البداية</li><li>مخزن ومصروفات</li><li>تقارير أرباح و5 مستخدمين</li></ul></button>
+<button type="button" class="card pack" data-p="الشركات"><h3>الشركات</h3><div class="price">15,000 ج</div><ul><li>كل مميزات البيزنس</li><li>فروع متعددة وصلاحيات</li><li>تخصيص كامل ودعم سنة</li></ul></button>
+</div></section>
+<section id="order"><div class="two">
+<div><h2>اطلب برنامجك</h2><p>املا البيانات وهنكلمك نتفق على التفاصيل. مش هتدفع أي حاجة دلوقتي.</p></div>
+<form class="card" id="f">
+<input name="الاسم" placeholder="اسمك" aria-label="اسمك" required>
+<input name="الشركة" placeholder="اسم الشركة" aria-label="اسم الشركة" required>
+<input name="الموبايل" type="tel" placeholder="رقم الموبايل" aria-label="رقم الموبايل" required>
+<input name="email" type="email" placeholder="الإيميل" aria-label="الإيميل" required>
+<select name="الباقة" id="sel" aria-label="الباقة"><option>البداية</option><option selected>البيزنس</option><option>الشركات</option></select>
+<textarea name="التفاصيل" rows="3" placeholder="نشاط شركتك إيه ومحتاج البرنامج يعمل إيه؟" aria-label="التفاصيل"></textarea>
+<div>طريقة الدفع المفضلة</div>
+<div class="pay">
+<label><input type="radio" name="الدفع" value="إنستاباي" checked><span>إنستاباي</span></label>
+<label><input type="radio" name="الدفع" value="فودافون كاش"><span>فودافون كاش</span></label>
+<label><input type="radio" name="الدفع" value="تحويل بنكي"><span>تحويل بنكي</span></label>
+<label><input type="radio" name="الدفع" value="كاش"><span>كاش</span></label>
+<label><input type="radio" name="الدفع" value="على دفعتين"><span>على دفعتين</span></label>
+</div>
+<button class="btn" id="go">ابعت الطلب</button>
+<p id="msg" role="status"></p>
+</form></div></section>
+<script>
+const MAIL='al0denamoo0o0@gmail.com',$=id=>document.getElementById(id);
+const packs=[...document.querySelectorAll('.pack')];
+const mark=v=>packs.forEach(p=>p.classList.toggle('on',p.dataset.p===v));
+packs.forEach(p=>p.onclick=()=>{$('sel').value=p.dataset.p;mark(p.dataset.p);$('order').scrollIntoView()});
+$('sel').onchange=e=>mark(e.target.value);
+let t0;requestAnimationFrame(function step(t){t0??=t;const k=Math.min((t-t0)/1500,1);$('num').textContent=Math.round(k*$('num').dataset.to).toLocaleString('en')+' ج';if(k<1)requestAnimationFrame(step)});
+$('f').onsubmit=async e=>{
+e.preventDefault();
+const d=Object.fromEntries(new FormData(e.target));
+$('go').disabled=true;$('msg').textContent='جاري الإرسال...';
+try{
+const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'طلب برنامج جديد: '+d['الشركة']})});
+const j=await r.json();
+if(!r.ok||String(j.success)!=='true')throw 0;
+$('msg').textContent='طلبك وصل، هنكلمك قريب.';e.target.reset();mark('البيزنس');
+}catch{
+const body=Object.entries(d).map(([k,v])=>k+': '+v).join('\n');
+const href='mailto:'+MAIL+'?subject='+encodeURIComponent('طلب برنامج جديد')+'&body='+encodeURIComponent(body);
+$('msg').innerHTML='الإرسال التلقائي ما اشتغلش. <a class="btn" target="_blank">ابعت الطلب من إيميلك</a>';
+$('msg').querySelector('a').href=href;
+}
+$('go').disabled=false;
+};
+const tabs=[...document.querySelectorAll('.side button')],panes=[...document.querySelector('.view').children];
+tabs.forEach((t,i)=>t.onclick=()=>tabs.forEach((x,j)=>{x.classList.toggle('on',i===j);panes[j].hidden=i!==j}));
+</script>
+</body>
+</html>
